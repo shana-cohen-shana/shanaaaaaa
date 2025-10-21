@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useAudio, RepeatMode } from "@/contexts/AudioContext";
@@ -13,20 +14,31 @@ import { useEffect, useState } from "react";
 export function Player() {
   const { track, isPlaying, progress, duration, togglePlay, playNext, playPrev, seek, volume, setVolume, isShuffling, toggleShuffle, repeatMode, toggleRepeat } = useAudio();
   const [isClient, setIsClient] = useState(false);
+  const [currentProgress, setCurrentProgress] = useState(0);
+  const [currentVolume, setCurrentVolume] = useState(1);
 
   useEffect(() => {
     setIsClient(true);
-  }, []);
+    setCurrentVolume(volume);
+  }, [volume]);
+  
+  useEffect(() => {
+    if (isPlaying) {
+      setCurrentProgress(progress);
+    }
+  }, [progress, isPlaying])
 
   const handleProgressChange = (value: number[]) => {
+    setCurrentProgress(value[0]);
     seek(value[0]);
   };
   
   const handleVolumeChange = (value: number[]) => {
     setVolume(value[0]);
+    setCurrentVolume(value[0]);
   };
   
-  const VolumeIcon = volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2;
+  const VolumeIcon = currentVolume === 0 ? VolumeX : currentVolume < 0.5 ? Volume1 : Volume2;
   const RepeatIcon = repeatMode === 'one' ? Repeat1 : Repeat;
 
   return (
@@ -65,10 +77,10 @@ export function Player() {
           </Button>
         </div>
         <div className="w-full max-w-xl flex items-center gap-2">
-          <span className="text-xs text-muted-foreground">{formatDuration(progress * duration)}</span>
+          <span className="text-xs text-muted-foreground">{track ? formatDuration(currentProgress * duration) : '0:00'}</span>
           {isClient ? (
             <Slider
-              value={[progress]}
+              value={[currentProgress]}
               onValueChange={handleProgressChange}
               max={1}
               step={0.01}
@@ -88,7 +100,7 @@ export function Player() {
             <>
               <VolumeIcon className="h-5 w-5 text-muted-foreground"/>
               <Slider
-                value={[volume]}
+                value={[currentVolume]}
                 onValueChange={handleVolumeChange}
                 max={1}
                 step={0.01}
