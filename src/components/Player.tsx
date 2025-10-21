@@ -8,9 +8,15 @@ import { Play, Pause, StepForward, StepBack, Shuffle, Repeat, Repeat1, Volume2, 
 import { formatDuration } from "@/lib/tracks";
 import { AudioVisualizer } from "./AudioVisualizer";
 import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
 
 export function Player() {
   const { track, isPlaying, progress, duration, togglePlay, playNext, playPrev, seek, volume, setVolume, isShuffling, toggleShuffle, repeatMode, toggleRepeat } = useAudio();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleProgressChange = (value: number[]) => {
     seek(value[0]);
@@ -60,13 +66,17 @@ export function Player() {
         </div>
         <div className="w-full max-w-xl flex items-center gap-2">
           <span className="text-xs text-muted-foreground">{formatDuration(progress * duration)}</span>
-          <Slider
-            value={[progress]}
-            onValueChange={handleProgressChange}
-            max={1}
-            step={0.01}
-            disabled={!track}
-          />
+          {isClient ? (
+            <Slider
+              value={[progress]}
+              onValueChange={handleProgressChange}
+              max={1}
+              step={0.01}
+              disabled={!track}
+            />
+          ) : (
+             <div className="h-2 w-full bg-secondary rounded-full" />
+          )}
           <span className="text-xs text-muted-foreground">{formatDuration(duration)}</span>
         </div>
       </div>
@@ -74,13 +84,22 @@ export function Player() {
       <div className="w-64 flex items-center gap-3">
         <AudioVisualizer />
         <div className="flex items-center gap-2 w-32">
-          <VolumeIcon className="h-5 w-5 text-muted-foreground"/>
-          <Slider
-            value={[volume]}
-            onValueChange={handleVolumeChange}
-            max={1}
-            step={0.01}
-          />
+          {isClient ? (
+            <>
+              <VolumeIcon className="h-5 w-5 text-muted-foreground"/>
+              <Slider
+                value={[volume]}
+                onValueChange={handleVolumeChange}
+                max={1}
+                step={0.01}
+              />
+            </>
+          ) : (
+            <div className="h-5 w-full flex items-center gap-2">
+              <Volume2 className="h-5 w-5 text-muted-foreground"/>
+              <div className="h-2 w-full bg-secondary rounded-full" />
+            </div>
+          )}
         </div>
       </div>
     </footer>
