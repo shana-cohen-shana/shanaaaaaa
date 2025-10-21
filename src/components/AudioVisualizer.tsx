@@ -21,19 +21,23 @@ export function AudioVisualizer() {
     const colorString = `hsl(${h}, ${s}%, ${l}%)`;
 
     const bufferLength = analyser.size;
-    const dataArray = new Uint8Array(bufferLength);
     const barWidth = (canvas.width / bufferLength) * 1.5;
 
     const draw = () => {
       animationFrameId.current = requestAnimationFrame(draw);
       
-      analyser.getFrequencyData(dataArray);
+      if (!analyser) return;
+      const dataArray = analyser.getValue();
 
       canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
       
       let x = 0;
       for (let i = 0; i < bufferLength; i++) {
-        const barHeight = (dataArray[i] / 255) * canvas.height;
+        const value = dataArray[i] as number;
+        // Normalize the value from -Infinity to 0, to a 0-1 range.
+        // A simple approach is to add a large number and then clamp.
+        const normalized = (value + 100) / 100;
+        const barHeight = Math.max(0, Math.min(1, normalized)) * canvas.height;
         
         canvasCtx.fillStyle = colorString;
         canvasCtx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
