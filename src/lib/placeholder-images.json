@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "album-cover-1",
+      "description": "Abstract cosmic art with swirling galaxies",
+      "imageUrl": "https://images.unsplash.com/photo-1760693052314-7377ef83eeaf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb3NtaWMlMjBqb3VybmV5fGVufDB8fHx8MTc2MTA3MzcwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cosmic journey"
+    },
+    {
+      "id": "album-cover-2",
+      "description": "Calm ocean waves under a starry night sky",
+      "imageUrl": "https://images.unsplash.com/photo-1740436782297-8983ade0717a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxvY2VhbiUyMGRyZWFtc3xlbnwwfHx8fDE3NjEwNzM3MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ocean dreams"
+    },
+    {
+      "id": "album-cover-3",
+      "description": "Neon city lights reflected on a wet street",
+      "imageUrl": "https://images.unsplash.com/photo-1571951103752-53c15cad28e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjaXR5JTIwbGlnaHRzfGVufDB8fHx8MTc2MDk1MDU3Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city lights"
+    },
+    {
+      "id": "album-cover-4",
+      "description": "A minimalist geometric pattern in pastel colors",
+      "imageUrl": "https://images.unsplash.com/photo-1595411425732-e69c1abe2763?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxnZW9tZXRyaWMlMjBwYXR0ZXJufGVufDB8fHx8MTc2MTA1NjQ0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "geometric pattern"
+    },
+    {
+      "id": "album-cover-5",
+      "description": "A vibrant, abstract painting with bold brushstrokes",
+      "imageUrl": "https://images.unsplash.com/photo-1541961017774-22349e4a1262?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMHBhaW50aW5nfGVufDB8fHx8MTc2MDk2NzQzMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract painting"
+    },
+    {
+      "id": "album-cover-6",
+      "description": "A lone tree on a hill during a beautiful sunset",
+      "imageUrl": "https://images.unsplash.com/photo-1649172198393-79017a01a70c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzdW5zZXQlMjBoaWxsfGVufDB8fHx8MTc2MTA3MzcwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sunset hill"
+    }
+  ]
 }
