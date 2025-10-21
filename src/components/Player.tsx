@@ -15,10 +15,13 @@ export function Player() {
   const { track, isPlaying, progress, duration, togglePlay, playNext, playPrev, seek, volume, setVolume, isShuffling, toggleShuffle, repeatMode, toggleRepeat } = useAudio();
   const [isClient, setIsClient] = useState(false);
   const [currentProgress, setCurrentProgress] = useState(0);
-  const [currentVolume, setCurrentVolume] = useState(1);
+  const [currentVolume, setCurrentVolume] = useState(volume);
 
   useEffect(() => {
     setIsClient(true);
+  }, []);
+  
+  useEffect(() => {
     setCurrentVolume(volume);
   }, [volume]);
   
@@ -89,7 +92,7 @@ export function Player() {
           ) : (
              <div className="h-2 w-full bg-secondary rounded-full" />
           )}
-          <span className="text-xs text-muted-foreground">{formatDuration(duration)}</span>
+          <span className="text-xs text-muted-foreground">{track ? formatDuration(duration) : '0:00'}</span>
         </div>
       </div>
 
