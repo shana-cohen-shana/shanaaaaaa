@@ -35,12 +35,12 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
   const [progress, setProgress] = useState(0);
   const [isShuffling, setIsShuffling] = useState(false);
   const [repeatMode, setRepeatMode] = useState<RepeatMode>('none');
+  const [volume, setVolumeState] = useState(0.7);
+  const [isInitialized, setIsInitialized] = useState(false);
   
   const player = useRef<Tone.Player | null>(null);
   const analyser = useRef<Tone.Analyser | null>(null);
   const progressInterval = useRef<NodeJS.Timeout>();
-
-  const [volume, setVolumeState] = useState(0.7);
 
   useEffect(() => {
     if (!analyser.current) {
@@ -58,6 +58,7 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
     } catch (error) {
         console.error('Could not get volume from local storage', error);
     }
+    setIsInitialized(true);
 
     return () => {
       player.current?.dispose();
@@ -79,10 +80,10 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   useEffect(() => {
-    if (player.current) {
+    if (player.current && isInitialized) {
         player.current.volume.value = Tone.gainToDb(volume);
     }
-  }, [volume]);
+  }, [volume, isInitialized]);
 
 
   const loadTrack = useCallback(async (newTrack: Track, newPlaylist?: Track[]) => {
@@ -107,7 +108,7 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
         autostart: true,
         volume: Tone.gainToDb(volume),
         onstop: () => {
-            if (player.current?.transport.progress === 1) {
+            if (player.current?.progress === 1) {
                 playNext();
             }
         }
