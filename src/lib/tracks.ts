@@ -26,7 +26,7 @@ export interface Artist {
   albums: Album[];
 }
 
-const sampleAudioURL = 'https://storage.googleapis.com/next-assets/next-beat/sample.mp3';
+const sampleAudioURL = 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3';
 
 const allTracks: Track[] = [
   { id: 'track-1', title: 'Starlight Echo', artist: 'Cosmic Voyager', album: 'Galaxy Glider', albumId: 'album-1', genre: 'Electronic', duration: 210, url: sampleAudioURL, coverArt: 'album-cover-1' },
