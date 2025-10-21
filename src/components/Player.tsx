@@ -7,6 +7,7 @@ import { Button } from "./ui/button";
 import { Play, Pause, StepForward, StepBack, Shuffle, Repeat, Repeat1, Volume2, Volume1, VolumeX } from "lucide-react";
 import { formatDuration } from "@/lib/tracks";
 import { AudioVisualizer } from "./AudioVisualizer";
+import { cn } from "@/lib/utils";
 
 export function Player() {
   const { track, isPlaying, progress, duration, togglePlay, playNext, playPrev, seek, volume, setVolume, isShuffling, toggleShuffle, repeatMode, toggleRepeat } = useAudio();
