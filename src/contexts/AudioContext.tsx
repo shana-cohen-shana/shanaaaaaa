@@ -35,7 +35,7 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
   const [progress, setProgress] = useState(0);
   const [isShuffling, setIsShuffling] = useState(false);
   const [repeatMode, setRepeatMode] = useState<RepeatMode>('none');
-  const [volume, setVolumeState] = useState(0.7);
+  const [volume, setVolumeState] = useState(1);
   const [isInitialized, setIsInitialized] = useState(false);
   
   const player = useRef<Tone.Player | null>(null);
@@ -47,6 +47,7 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
         analyser.current = new Tone.Analyser('fft', 256);
     }
     
+    // Only access localStorage on the client side after mount
     try {
         const savedVolume = localStorage.getItem('nextbeat-volume');
         if (savedVolume !== null) {
@@ -85,6 +86,36 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }, [volume, isInitialized]);
 
+  const playNext = useCallback(() => {
+    if (!track) return;
+  
+    const currentIndex = playlist.findIndex(t => t.id === track.id);
+  
+    if (repeatMode === 'one') {
+      loadTrack(track, playlist);
+      return;
+    }
+  
+    if (isShuffling) {
+      const nextIndex = Math.floor(Math.random() * playlist.length);
+      loadTrack(playlist[nextIndex], playlist);
+      return;
+    }
+  
+    const nextIndex = currentIndex + 1;
+    if (nextIndex < playlist.length) {
+      loadTrack(playlist[nextIndex], playlist);
+    } else {
+      if (repeatMode === 'all') {
+        loadTrack(playlist[0], playlist);
+      } else {
+        setIsPlaying(false);
+        player.current?.stop();
+        if (progressInterval.current) clearInterval(progressInterval.current);
+      }
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [track, playlist, isShuffling, repeatMode]);
 
   const loadTrack = useCallback(async (newTrack: Track, newPlaylist?: Track[]) => {
     await Tone.start();
@@ -119,7 +150,6 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
       }
 
       await Tone.loaded();
-      player.current.start();
       setIsPlaying(true);
       
       progressInterval.current = setInterval(() => {
@@ -132,7 +162,7 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
       console.error("Error loading track:", error);
       setIsPlaying(false);
     }
-  }, [volume]);
+  }, [volume, playNext]);
 
   const togglePlay = () => {
     if (!player.current) return;
@@ -151,41 +181,11 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
       setProgress(time);
     }
   };
-  
-  const playNext = useCallback(() => {
-    if (!track) return;
-  
-    const currentIndex = playlist.findIndex(t => t.id === track.id);
-  
-    if (repeatMode === 'one') {
-      player.current?.seek(0).start();
-      return;
-    }
-  
-    if (isShuffling) {
-      const nextIndex = Math.floor(Math.random() * playlist.length);
-      loadTrack(playlist[nextIndex], playlist);
-      return;
-    }
-  
-    const nextIndex = currentIndex + 1;
-    if (nextIndex < playlist.length) {
-      loadTrack(playlist[nextIndex], playlist);
-    } else {
-      if (repeatMode === 'all') {
-        loadTrack(playlist[0], playlist);
-      } else {
-        setIsPlaying(false);
-        player.current?.stop();
-        if (progressInterval.current) clearInterval(progressInterval.current);
-      }
-    }
-  }, [track, playlist, isShuffling, repeatMode, loadTrack]);
 
   const playPrev = useCallback(() => {
     if (!track || !player.current) return;
   
-    if (player.current.now() > 3) {
+    if (Tone.now() - player.current.startTime > 3) {
       player.current.seek(0);
       return;
     }
