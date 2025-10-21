@@ -40,11 +40,25 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
   const analyser = useRef<Tone.Analyser | null>(null);
   const progressInterval = useRef<NodeJS.Timeout>();
 
+  const [volume, setVolumeState] = useState(0.7);
+
   useEffect(() => {
     if (!analyser.current) {
         analyser.current = new Tone.Analyser('fft', 256);
     }
     
+    try {
+        const savedVolume = localStorage.getItem('nextbeat-volume');
+        if (savedVolume !== null) {
+            const parsedVolume = parseFloat(savedVolume);
+            if (!isNaN(parsedVolume)) {
+                setVolumeState(parsedVolume);
+            }
+        }
+    } catch (error) {
+        console.error('Could not get volume from local storage', error);
+    }
+
     return () => {
       player.current?.dispose();
       analyser.current?.dispose();
@@ -52,25 +66,23 @@ export const AudioProvider = ({ children }: { children: React.ReactNode }) => {
     };
   }, []);
 
-  const setVolume = useCallback((vol: number) => {
+  const handleSetVolume = useCallback((vol: number) => {
+    setVolumeState(vol);
     if (player.current) {
       player.current.volume.value = Tone.gainToDb(vol);
     }
+    try {
+        localStorage.setItem('nextbeat-volume', vol.toString());
+    } catch (error) {
+        console.error('Could not set volume in local storage', error);
+    }
   }, []);
 
-  const [volume, _setVolume] = useState(() => {
-    if (typeof window !== "undefined") {
-      const savedVolume = localStorage.getItem('nextbeat-volume');
-      return savedVolume ? parseFloat(savedVolume) : 0.7;
+  useEffect(() => {
+    if (player.current) {
+        player.current.volume.value = Tone.gainToDb(volume);
     }
-    return 0.7;
-  });
-
-  const handleSetVolume = (vol: number) => {
-    _setVolume(vol);
-    setVolume(vol);
-    localStorage.setItem('nextbeat-volume', vol.toString());
-  };
+  }, [volume]);
 
 
   const loadTrack = useCallback(async (newTrack: Track, newPlaylist?: Track[]) => {
