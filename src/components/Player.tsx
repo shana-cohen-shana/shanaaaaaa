@@ -37,8 +37,9 @@ export function Player() {
   };
   
   const handleVolumeChange = (value: number[]) => {
-    setVolume(value[0]);
-    setCurrentVolume(value[0]);
+    const newVolume = value[0];
+    setCurrentVolume(newVolume);
+    setVolume(newVolume);
   };
   
   const VolumeIcon = currentVolume === 0 ? VolumeX : currentVolume < 0.5 ? Volume1 : Volume2;
